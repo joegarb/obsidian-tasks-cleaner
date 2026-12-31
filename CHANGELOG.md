@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.2] - 2026-12-31
+
+### 🐛 Bug Fixes
+
+- Give the "Remove old tasks" command a trash icon, so it no longer shows as a question mark in the phone navigation bar
+
 ## [1.1.1] - 2026-12-31
 
 ### 🚀 Features

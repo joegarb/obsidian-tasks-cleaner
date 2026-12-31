@@ -37,6 +37,7 @@ export default class TasksCleanerPlugin extends Plugin {
 		this.addCommand({
 			id: "tasks-cleaner-remove-old-tasks",
 			name: "Remove old tasks",
+			icon: "trash",
 			callback: async () => {
 				await this.cleanOldTasks();
 			},
