@@ -28,6 +28,10 @@ This fork isn't in Obsidian's community plugins browser. Install it with [BRAT](
 
 Open **Settings → Community Plugins → Tasks Cleaner (fork)** to configure the plugin:
 
+-   **Ignore completion date:**
+    When on, every completed task (`- [x]`) is deleted, whether or not it has a completion date, and the two date settings below are hidden.
+    Default: off
+
 -   **Delete tasks older than (days):**
     Specifies how many days old a completed task must be to qualify for deletion.
     Default: `7`

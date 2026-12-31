@@ -9,16 +9,20 @@ import {
 } from "obsidian";
 
 interface TasksCleanerSettings {
+	ignoreDate: boolean;
 	daysThreshold: number;
 	taskPattern: string;
 	filenamePattern: string;
 }
 
 const DEFAULT_SETTINGS: TasksCleanerSettings = {
+	ignoreDate: false,
 	daysThreshold: 7,
 	taskPattern: "- \\[x\\].*?✅\\s*(\\d{4}-\\d{2}-\\d{2})",
 	filenamePattern: "TODO",
 };
+
+const COMPLETED_TASK = /^\s*[-*+] \[[xX]\]/;
 
 export default class TasksCleanerPlugin extends Plugin {
 	settings: TasksCleanerSettings;
@@ -73,11 +77,15 @@ export default class TasksCleanerPlugin extends Plugin {
 			let i = 0;
 			while (i < lines.length) {
 				const line = lines[i];
-				const match = line.match(taskRegex);
+				const match = this.settings.ignoreDate
+					? line.match(COMPLETED_TASK)
+					: line.match(taskRegex);
 
 				if (match) {
-					const doneDate = new Date(match[1]);
-					if (doneDate < thresholdDate) {
+					if (
+						this.settings.ignoreDate ||
+						new Date(match[1]) < thresholdDate
+					) {
 						linesToDelete.push(i);
 						taskCount++;
 
@@ -172,7 +180,44 @@ class TasksCleanerSettingTab extends PluginSettingTab {
 
 	display(): void {
 		const { containerEl } = this;
+		containerEl.empty();
 
+		new Setting(containerEl)
+			.setName("Ignore completion date")
+			.setDesc(
+				"Delete every completed task, whether or not it has a completion date.",
+			)
+			.addToggle((toggle) =>
+				toggle
+					.setValue(this.plugin.settings.ignoreDate)
+					.onChange(async (value) => {
+						this.plugin.settings.ignoreDate = value;
+						await this.plugin.saveSettings();
+						this.display();
+					}),
+			);
+
+		if (!this.plugin.settings.ignoreDate) {
+			this.addDateSettings(containerEl);
+		}
+
+		new Setting(containerEl)
+			.setName("Filter by file name")
+			.setDesc(
+				"If specified, tasks will be cleared only in files containing this line in the name.",
+			)
+			.addText((text) =>
+				text
+					.setPlaceholder("TODO")
+					.setValue(this.plugin.settings.filenamePattern)
+					.onChange(async (value) => {
+						this.plugin.settings.filenamePattern = value;
+						await this.plugin.saveSettings();
+					}),
+			);
+	}
+
+	private addDateSettings(containerEl: HTMLElement): void {
 		new Setting(containerEl)
 			.setName("Delete issues older than (days)")
 			.setDesc(
@@ -202,21 +247,6 @@ class TasksCleanerSettingTab extends PluginSettingTab {
 					.setValue(this.plugin.settings.taskPattern)
 					.onChange(async (value) => {
 						this.plugin.settings.taskPattern = value;
-						await this.plugin.saveSettings();
-					}),
-			);
-
-		new Setting(containerEl)
-			.setName("Filter by file name")
-			.setDesc(
-				"If specified, tasks will be cleared only in files containing this line in the name.",
-			)
-			.addText((text) =>
-				text
-					.setPlaceholder("TODO")
-					.setValue(this.plugin.settings.filenamePattern)
-					.onChange(async (value) => {
-						this.plugin.settings.filenamePattern = value;
 						await this.plugin.saveSettings();
 					}),
 			);

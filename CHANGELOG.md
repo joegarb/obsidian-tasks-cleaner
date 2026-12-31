@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.0] - 2026-12-31
+
+### 🚀 Features
+
+- Add an "Ignore completion date" setting that deletes every completed task, with or without a date
+
 ## [1.0.3] - 2026-12-31
 
 First release of this fork, based on 1.0.2 of [lowitea/obsidian-tasks-cleaner](https://github.com/lowitea/obsidian-tasks-cleaner).
