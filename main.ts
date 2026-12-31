@@ -39,8 +39,6 @@ export default class TasksCleanerPlugin extends Plugin {
 		});
 
 		this.addSettingTab(new TasksCleanerSettingTab(this.app, this));
-
-		new Notice("Tasks Cleaner plugin loaded.");
 	}
 
 	async cleanOldTasks() {
