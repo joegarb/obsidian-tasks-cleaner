@@ -1,6 +1,6 @@
 # Tasks Cleaner Plugin (fork)
 
-> This is a fork of [lowitea/obsidian-tasks-cleaner](https://github.com/lowitea/obsidian-tasks-cleaner). The only difference is that it doesn't show a "plugin loaded" notice each time Obsidian starts.
+> This is a fork of [lowitea/obsidian-tasks-cleaner](https://github.com/lowitea/obsidian-tasks-cleaner). It doesn't show a "plugin loaded" notice each time Obsidian starts, can delete completed tasks regardless of date, and can filter by folder.
 
 🧹 **Tasks Cleaner** is a plugin for [Obsidian](https://obsidian.md) that helps you automatically remove old completed tasks from your Markdown notes. It's perfect for users who track tasks with completion dates and want to keep their notes tidy.
 
@@ -11,7 +11,7 @@ This plugin is fully compatible with the [Tasks plugin](https://github.com/obsid
 -   Detect completed tasks using a customizable regular expression.
 -   Delete tasks older than a specified number of days.
 -   Remove associated descriptions (indented lines under the task).
--   Filter which files to clean based on filename patterns.
+-   Filter which files to clean by folder or file name.
 -   Confirmation modal before deletion with a task summary.
 -   Fully configurable via plugin settings.
 
@@ -41,8 +41,8 @@ Open **Settings → Community Plugins → Tasks Cleaner (fork)** to configure th
     Must contain a capture group for the completion date (e.g. `(\d{4}-\d{2}-\d{2})`).
     Default: `- \[x\].*?✅\s*(\d{4}-\d{2}-\d{2})`
 
--   **Filename filter:**
-    If set, only files whose names contain this string will be scanned.
+-   **File path filter:**
+    If set, only files with this text in their folder or file name will be scanned (e.g. `TODO` or `01 Home`).
     Leave empty to scan **all** Markdown files.
 
 ## ✅ Task Format

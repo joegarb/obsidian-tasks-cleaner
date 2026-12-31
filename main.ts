@@ -64,7 +64,7 @@ export default class TasksCleanerPlugin extends Plugin {
 		for (const file of files) {
 			if (
 				this.settings.filenamePattern &&
-				!file.name.includes(this.settings.filenamePattern)
+				!file.path.includes(this.settings.filenamePattern)
 			)
 				continue;
 
@@ -202,9 +202,9 @@ class TasksCleanerSettingTab extends PluginSettingTab {
 		}
 
 		new Setting(containerEl)
-			.setName("Filter by file name")
+			.setName("Filter by file path")
 			.setDesc(
-				"If specified, tasks will be cleared only in files containing this line in the name.",
+				"If specified, tasks will be cleared only in files with this text in their folder or file name.",
 			)
 			.addText((text) =>
 				text

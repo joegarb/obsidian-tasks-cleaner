@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.1] - 2026-12-31
+
+### 🚀 Features
+
+- Match the file filter against the whole path, so it can be a folder name
+
 ## [1.1.0] - 2026-12-31
 
 ### 🚀 Features

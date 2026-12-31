@@ -1,7 +1,7 @@
 {
 	"id": "tasks-cleaner-fork",
 	"name": "Tasks Cleaner (fork)",
-	"version": "1.1.0",
+	"version": "1.1.1",
 	"minAppVersion": "1.0.0",
 	"description": "Find and remove outdated tasks.",
 	"author": "lowit",
