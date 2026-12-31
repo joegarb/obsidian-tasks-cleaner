@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.0.3] - 2026-12-31
+
+First release of this fork, based on 1.0.2 of [lowitea/obsidian-tasks-cleaner](https://github.com/lowitea/obsidian-tasks-cleaner).
+
+### 🐛 Bug Fixes
+
+- Remove startup notice
+
+### ⚙️ Miscellaneous Tasks
+
+- Rename plugin to "Tasks Cleaner (fork)"
+
 ## [1.0.2] - 2025-05-04
 
 ### 🚀 Features

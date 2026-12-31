@@ -1,4 +1,6 @@
-# Tasks Cleaner Plugin
+# Tasks Cleaner Plugin (fork)
+
+> This is a fork of [lowitea/obsidian-tasks-cleaner](https://github.com/lowitea/obsidian-tasks-cleaner). The only difference is that it doesn't show a "plugin loaded" notice each time Obsidian starts.
 
 🧹 **Tasks Cleaner** is a plugin for [Obsidian](https://obsidian.md) that helps you automatically remove old completed tasks from your Markdown notes. It's perfect for users who track tasks with completion dates and want to keep their notes tidy.
 
@@ -15,15 +17,16 @@ This plugin is fully compatible with the [Tasks plugin](https://github.com/obsid
 
 ## 📥 Installation
 
-Follow the steps below to install Tasks Cleaner.
+This fork isn't in Obsidian's community plugins browser. Install it with [BRAT](https://github.com/TfTHacker/obsidian42-brat):
 
--   Search for "Tasks Cleaner" in Obsidian's community plugins browser
--   Enable the plugin in your Obsidian settings (find "Tasks Cleaner" under "Community plugins").
+-   Install and enable BRAT from the community plugins browser.
+-   In BRAT's settings, choose "Add beta plugin" and enter `joegarb/obsidian-tasks-cleaner`.
+-   Enable "Tasks Cleaner (fork)" under "Community plugins", and disable the original if you have it.
 -   Check the settings. It makes sense to set the global filter early on (if you want one).
 
 ## ⚙️ Settings
 
-Open **Settings → Community Plugins → Tasks Cleaner** to configure the plugin:
+Open **Settings → Community Plugins → Tasks Cleaner (fork)** to configure the plugin:
 
 -   **Delete tasks older than (days):**
     Specifies how many days old a completed task must be to qualify for deletion.
